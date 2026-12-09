@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubernetes-etcd-defrag-window-planner"
+version = "0.1.0"
+description = "SLO-safe per-member etcd defragmentation planner with a maintenance window and a deterministic virtual-time simulator"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary" }
+authors = [{ name = "etcd maintenance platform" }]
+dependencies = []
+
+[project.scripts]
+defrag-planner = "defrag_planner.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["defrag_planner*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
